@@ -364,6 +364,36 @@ body { background:var(--bg); }
 .rp-btn.photo { color:#7A5C1E; }
 .photo-toggle { background:rgba(168,132,47,0.08); }
 .lightbox { background:rgba(43,33,24,0.88); }
+
+/* ══════ 好讀版調整 ══════ */
+:root { --ink-mid:#55493C; --ink-dim:#7D6F5E; }
+/* 數字改成一般等高的寫法（原本 2、6、1 會高低不齊） */
+body, .code-input, .summary-code, .month-name, .month-count, .grade-num, .grade-sub, .card-tag, .summary-count, .rp-amt, .rp-summary, .tab-count, .detail-cert, .photo-toggle-label, .lookup-eyebrow {
+  font-feature-settings:"lnum" 1, "tnum" 1; font-variant-numeric:lining-nums tabular-nums;
+}
+/* 中文小字不要拉太開 */
+.summary-count, .photo-toggle-label, .rp-summary, .detail-label, .rp-month-label { letter-spacing:.06em; }
+.summary-count { font-family:'Noto Serif TC',serif; font-size:14px; color:var(--ink-mid); text-transform:none; }
+.month-name { font-size:18px; letter-spacing:.12em; }
+.month-count { font-family:'Noto Serif TC',serif; font-size:14px; color:var(--ink-mid); letter-spacing:.04em; }
+.summary-code { font-size:15px; letter-spacing:.08em; color:var(--gold-dim); }
+.code-input { letter-spacing:.12em; }
+.photo-toggle-label { font-family:'Noto Serif TC',serif; font-size:15px; }
+.rp-summary { font-family:'Noto Serif TC',serif; font-size:14px; color:var(--ink-mid); }
+.tab .tab-count { font-family:'Noto Serif TC',serif; font-size:14px; letter-spacing:0; }
+.rp-st, .gr-st { font-size:14px; color:var(--ink-mid); }
+.rp-amt.none { font-size:14px; color:var(--ink-dim); }
+.gr-co { font-family:'Noto Serif TC',serif; font-size:13px; letter-spacing:.04em; }
+.grade-sub { color:var(--ink-dim); }
+.rp-legend { font-size:13px; color:var(--ink-mid); }
+.detail-label { font-family:'Noto Serif TC',serif; font-size:13px; }
+.lookup-eyebrow, .brand-en { letter-spacing:.25em; }
+/* 目前階段的燈：不再閃到看不見，改成實心加外圈 */
+.rp-dots span.now { animation:none; background:#D99A12; border-color:#A87508; box-shadow:0 0 0 3px rgba(217,154,18,0.22); }
+.rp-dots span { width:11px; height:11px; }
+/* 點擊後不要出現黑框 */
+button:focus { outline:none; }
+button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outline-offset:2px; }
 </style>
 </head>
 <body>
