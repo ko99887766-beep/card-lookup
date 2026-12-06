@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Show卡修卡 — 專業卡牌鑑定</title>
+<title>Show卡修卡 — 鑑定與修復查詢</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -282,6 +282,57 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
   .detail-grid { grid-template-columns: 1fr; }
   .payment-badge { display: none; }
 }
+
+/* ── Tabs（鑑定 / 修復） ── */
+.tabs { display:flex; margin-top:1rem; border:1px solid var(--gold-line); background:var(--bg-2); }
+.tab { flex:1; padding:1rem; background:transparent; border:none; cursor:pointer; color:var(--ink-mid); font-family:'Noto Serif TC',serif; font-size:15px; letter-spacing:.1em; border-bottom:2px solid transparent; transition:all .2s; }
+.tab + .tab { border-left:1px solid var(--gold-line); }
+.tab.active { color:#E8D4A0; background:var(--bg-3); border-bottom-color:var(--gold); font-weight:600; }
+.tab .tab-count { font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--ink-dim); margin-left:6px; letter-spacing:.05em; }
+.tab.active .tab-count { color:var(--gold-dim); }
+.panel { display:none; flex-direction:column; gap:1rem; margin-top:1rem; }
+.panel.active { display:flex; }
+
+/* ── 修復進度 ── */
+.rp-month-bar { display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; border-top:1px solid var(--gold-line); }
+.rp-month-label { font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.3em; color:var(--gold-dim); text-transform:uppercase; white-space:nowrap; }
+.rp-select { flex:1; appearance:none; -webkit-appearance:none; background:var(--bg-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; color:var(--ink); border:1px solid var(--gold-dim); border-radius:0; padding:.75rem 2.5rem .75rem 1rem; font-family:'Noto Serif TC',serif; font-size:15px; letter-spacing:.05em; }
+.rp-select:focus { outline:none; border-color:var(--gold); }
+.rp-select:disabled { opacity:1; }
+.rp-summary { display:flex; justify-content:space-between; align-items:baseline; padding:.75rem 1.5rem; border-top:1px solid rgba(201,168,76,0.08); font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.2em; color:var(--ink-mid); }
+.rp-summary b { font-size:17px; color:#E8D4A0; font-weight:600; letter-spacing:.05em; }
+.rp-list { border:1px solid var(--gold-line); background:var(--bg-2); animation:riseIn .4s cubic-bezier(0.22,1,0.36,1) both; }
+.rp-item { padding:1rem 1.5rem; border-top:1px solid rgba(201,168,76,0.08); }
+.rp-item:first-child { border-top:none; }
+.rp-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
+.rp-name { font-size:16px; font-weight:600; letter-spacing:.03em; line-height:1.45; word-break:break-all; }
+.rp-amt { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:#E8D4A0; white-space:nowrap; letter-spacing:.03em; }
+.rp-amt.none { font-family:'Noto Serif TC',serif; font-size:13px; font-weight:300; color:var(--ink-dim); }
+.rp-status { display:flex; align-items:center; gap:10px; margin-top:.6rem; }
+.rp-dots { display:flex; gap:5px; }
+.rp-dots span { width:10px; height:10px; border-radius:50%; background:#2a2a2a; border:1px solid #3a3a3a; }
+.rp-dots span.done { background:#5FB04A; border-color:#3f7a30; }
+.rp-dots span.now { background:#F0B429; border-color:#8a6510; animation:rpPulse 1.6s infinite; }
+@keyframes rpPulse { 50% { opacity:.4; } }
+.rp-st { font-size:13px; color:var(--ink-mid); letter-spacing:.05em; }
+.rp-st.fin { color:#7DD98A; }
+.rp-note { margin-top:.6rem; padding:.6rem .8rem; background:var(--gold-pale); border-left:2px solid var(--gold-dim); font-size:13px; color:#E8D4A0; line-height:1.6; white-space:pre-wrap; }
+.rp-legend { display:flex; gap:1.25rem; justify-content:center; font-size:11px; color:var(--ink-dim); letter-spacing:.05em; flex-wrap:wrap; }
+.rp-legend i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.rp-btn { display:block; text-align:center; padding:1rem; text-decoration:none; font-family:'Noto Serif TC',serif; font-size:15px; font-weight:600; letter-spacing:.08em; }
+.rp-btn.photo { border:1px solid var(--gold-dim); color:#E8D4A0; background:var(--bg-2); }
+.rp-btn.photo:hover { border-color:var(--gold); }
+.rp-btn.line { background:var(--line-green); color:#fff; }
+.rp-hint { text-align:center; font-size:12px; color:var(--ink-dim); margin-top:-.5rem; letter-spacing:.04em; }
+
+/* ── 鑑定燈號 ── */
+.card-row-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.card-row-main .card-row-name { max-width:none; }
+.gr-status { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.gr-st { font-size:13px; color:var(--ink-mid); letter-spacing:.04em; }
+.gr-st.fin { color:#7DD98A; }
+.gr-co { font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:.1em; color:var(--gold-dim); }
+.gr-legend { margin-top:.25rem; }
 </style>
 </head>
 <body>
@@ -294,24 +345,30 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
     <div class="ornament-line right"></div>
   </div>
   <p class="brand-en">Show Card Restoration &amp; Authentication</p>
-  <h1 class="brand-zh">Show卡修卡鑑定資訊</h1>
+  <h1 class="brand-zh">Show卡修卡 查詢中心</h1>
   <p class="brand-tagline">Professional Card Grading &amp; Restoration</p>
 </header>
 
 <main>
-  <p class="lookup-eyebrow">Certificate Lookup</p>
-  <p class="lookup-desc">輸入您的專屬代碼以查詢鑑定報告</p>
+  <p class="lookup-eyebrow">Authentication &amp; Restoration Lookup</p>
+  <p class="lookup-desc">輸入您的專屬代碼，查詢鑑定報告與修復進度</p>
 
   <div class="input-wrap">
     <input class="code-input" id="codeInput" type="text"
-      placeholder="請輸入查詢代碼（例：SH-001）"
+      placeholder="請輸入查詢代碼"
       autocomplete="off" spellcheck="false" />
     <button class="clear-btn" id="clearBtn" onclick="clearInput()">✕</button>
     <button class="lookup-btn" id="lookupBtn" onclick="doLookup()">查詢</button>
   </div>
 
   <p class="status" id="statusMsg"></p>
-  <div id="resultsContainer"></div>
+
+  <div class="tabs" id="tabs" style="display:none">
+    <button class="tab" id="tabGrading" onclick="switchTab('grading')">鑑定報告<span class="tab-count" id="countGrading"></span></button>
+    <button class="tab" id="tabRepair" onclick="switchTab('repair')">修復進度<span class="tab-count" id="countRepair"></span></button>
+  </div>
+  <div class="panel" id="panelGrading"></div>
+  <div class="panel" id="panelRepair"></div>
 </main>
 <section class="why-section">
   <div class="why-inner">
@@ -358,16 +415,23 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
 </section>
 
 <footer class="site-footer">
-  © Show卡修卡鑑定資訊 &nbsp;·&nbsp; 本資料僅供持有人查閱 &nbsp;·&nbsp; 禁止轉載
+  © Show卡修卡 &nbsp;·&nbsp; 本資料僅供持有人查閱 &nbsp;·&nbsp; 禁止轉載
 </footer>
 
-<script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzfoo9jJsCSCL3EJKsZGjvvqXplFzyH10OtJSajZn5O4S5b8h3_qAXO178x13Ne0Zc3qQ/exec';
 
-const input     = document.getElementById('codeInput');
-const btn       = document.getElementById('lookupBtn');
-const statusEl  = document.getElementById('statusMsg');
-const container = document.getElementById('resultsContainer');
+<!-- 修卡系統網址放在 config.js（var API_URL = '...'） -->
+<script src="config.js"></script>
+<script>
+// 鑑定查詢的 Apps Script 網址（原本 card-lookup 的）
+const GRADING_API = 'https://script.google.com/macros/s/AKfycbzfoo9jJsCSCL3EJKsZGjvvqXplFzyH10OtJSajZn5O4S5b8h3_qAXO178x13Ne0Zc3qQ/exec';
+// 修卡查詢的 Apps Script 網址（從 config.js 讀取）
+const REPAIR_API = (typeof API_URL !== 'undefined' && /^https:\/\//.test(API_URL)) ? API_URL : '';
+
+const input    = document.getElementById('codeInput');
+const btn      = document.getElementById('lookupBtn');
+const statusEl = document.getElementById('statusMsg');
+const panelG   = document.getElementById('panelGrading');
+const panelR   = document.getElementById('panelRepair');
 
 input.addEventListener('keydown', e => { if (e.key === 'Enter') doLookup(); });
 input.addEventListener('input', () => {
@@ -376,25 +440,91 @@ input.addEventListener('input', () => {
 function clearInput() {
   input.value = '';
   document.getElementById('clearBtn').classList.remove('visible');
-  document.getElementById('resultsContainer').innerHTML = '';
-  document.getElementById('statusMsg').textContent = '';
+  resetResults();
+  setStatus('');
   input.focus();
 }
-
+function resetResults() {
+  panelG.innerHTML = ''; panelR.innerHTML = '';
+  panelG.classList.remove('active'); panelR.classList.remove('active');
+  document.getElementById('tabs').style.display = 'none';
+}
 function setStatus(msg, type = '') {
   statusEl.className = 'status' + (type ? ' ' + type : '');
-  if (type === 'loading') {
-    statusEl.innerHTML = '<div class="spinner"></div>' + msg;
-  } else {
-    statusEl.textContent = msg;
-  }
+  if (type === 'loading') statusEl.innerHTML = '<div class="spinner"></div>' + msg;
+  else statusEl.textContent = msg;
+}
+function switchTab(which) {
+  document.getElementById('tabGrading').classList.toggle('active', which === 'grading');
+  document.getElementById('tabRepair').classList.toggle('active', which === 'repair');
+  panelG.classList.toggle('active', which === 'grading');
+  panelR.classList.toggle('active', which === 'repair');
 }
 
+/* ───────── 查詢：兩邊同時查 ───────── */
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('http');
+  return res.json();
+}
+
+async function doLookup() {
+  const code = input.value.trim().toUpperCase().replace(/\s/g, '');
+  if (!code) { setStatus('請輸入查詢代碼', 'error'); return; }
+  input.value = code;
+  resetResults();
+  btn.disabled = true;
+  setStatus('查詢中⋯⋯', 'loading');
+
+  const jobs = [
+    getJSON(`${GRADING_API}?code=${encodeURIComponent(code)}`),
+    REPAIR_API ? getJSON(`${REPAIR_API}?action=lookup&code=${encodeURIComponent(code)}`) : Promise.resolve(null)
+  ];
+  const [g, r] = await Promise.allSettled(jobs);
+  btn.disabled = false;
+
+  // 鑑定結果
+  let grading = [];
+  if (g.status === 'fulfilled' && g.value && !g.value.error) {
+    grading = Array.isArray(g.value) ? g.value : [g.value];
+  }
+  // 修卡結果
+  const repair = (r.status === 'fulfilled' && r.value && r.value.ok) ? r.value : null;
+
+  if (!grading.length && !repair) {
+    const bothFailed = g.status === 'rejected' && (!REPAIR_API || r.status === 'rejected');
+    setStatus(bothFailed ? '查詢失敗，請稍後再試。' : '找不到此代碼，請確認後重新輸入。', 'error');
+    return;
+  }
+  setStatus('');
+
+  if (grading.length) renderGrading(grading, code);
+  if (repair) renderRepair(repair);
+
+  const tabs = document.getElementById('tabs');
+  document.getElementById('tabGrading').style.display = grading.length ? '' : 'none';
+  document.getElementById('tabRepair').style.display = repair ? '' : 'none';
+  document.getElementById('countGrading').textContent = grading.length ? grading.length + ' 張' : '';
+  document.getElementById('countRepair').textContent = repair ? repair.items.length + ' 張' : '';
+  tabs.style.display = 'flex';
+
+  // 預設分頁：網址有指定就照網址；否則修卡還在進行中就先看修復進度
+  const want = new URLSearchParams(location.search).get('tab');
+  const last = repair ? repair.stages.length - 1 : 0;
+  const repairActive = repair && repair.items.some(it => it.stageIndex < last);
+  let first = grading.length ? 'grading' : 'repair';
+  if (repair && (want === 'repair' || repairActive)) first = 'repair';
+  if (grading.length && want === 'grading') first = 'grading';
+  switchTab(first);
+
+  try { history.replaceState(null, '', '?code=' + encodeURIComponent(code)); } catch (e) {}
+}
+
+/* ───────── 鑑定報告（沿用原本的顯示方式） ───────── */
 function v(d, k) {
   const val = d[k];
   return (val !== undefined && val !== null && String(val).trim() !== '') ? String(val).trim() : null;
 }
-
 function paymentBadge(status) {
   if (!status) return '';
   const s = status.toLowerCase();
@@ -403,7 +533,6 @@ function paymentBadge(status) {
   else if (s.includes('未付') || s.includes('未繳') || s.includes('unpaid')) cls = 'unpaid';
   return `<span class="payment-badge ${cls}">${label}</span>`;
 }
-
 function detailRow(label, value, full) {
   return `<div class="detail-row${full ? ' full' : ''}">
     <span class="detail-label">${label}</span>
@@ -411,22 +540,49 @@ function detailRow(label, value, full) {
   </div>`;
 }
 
+// 鑑定階段（燈號順序）。試算表「鑑定狀況」填這幾個字，查詢頁就會亮燈
+const GRADING_STAGES = ['運送中', '到達鑑定公司(未鑑定)', '鑑定中', '出分', '回寄中'];
+function gradingStage(status) {
+  if (!status) return -1;
+  const s = String(status).replace(/\s/g, '').replace(/（/g, '(').replace(/）/g, ')');
+  const exact = GRADING_STAGES.indexOf(s);
+  if (exact >= 0) return exact;
+  if (/回寄|寄回|已寄出/.test(s)) return 4;
+  if (/出分|已出|完成/.test(s)) return 3;
+  if (/到達|已送達|未鑑定|已到/.test(s)) return 1;
+  if (/鑑定中|評分中|處理中/.test(s)) return 2;
+  if (/運送|寄送|送件/.test(s)) return 0;
+  return -1;
+}
+function stageLabel(name, company) {
+  return name;
+}
+
 function buildCardRow(d) {
   const wrap = document.createElement('div');
   wrap.className = 'card-row';
-
   const grade = v(d, '鑑定分數');
   const payment = v(d, '付款狀態');
-
   const header = document.createElement('button');
   header.className = 'card-row-header';
   const company = v(d,'鑑定公司');
   const status = v(d,'鑑定狀況');
-  const tags = [company, status].filter(Boolean).join('<span class="card-tag-sep">·</span>');
+  const idx = gradingStage(status);
+  const last = GRADING_STAGES.length - 1;
+  let statusLine = '';
+  if (idx >= 0) {
+    const dots = GRADING_STAGES.map((n, i) =>
+      `<span class="${(i < idx || (i === idx && idx === last)) ? 'done' : (i === idx ? 'now' : '')}" title="${stageLabel(n, company)}"></span>`).join('');
+    statusLine = `<div class="rp-dots">${dots}</div><span class="gr-st${idx === last ? ' fin' : ''}">${stageLabel(GRADING_STAGES[idx], company)}</span>`;
+  } else if (status) {
+    statusLine = `<span class="gr-st">${status}</span>`;
+  }
   header.innerHTML = `
-    <span class="card-row-name">${v(d,'卡片名稱') || '（未填寫）'}</span>
+    <div class="card-row-main">
+      <span class="card-row-name">${v(d,'卡片名稱') || '（未填寫）'}</span>
+      ${(statusLine || company) ? `<div class="gr-status">${company ? `<span class="gr-co">${company}</span>` : ''}${statusLine}</div>` : ''}
+    </div>
     <span class="card-row-tags">
-      ${tags ? `<span class="card-tag">${tags}</span>` : ''}
       ${payment ? paymentBadge(payment) : ''}
     </span>
     <div class="grade-badge">
@@ -435,9 +591,6 @@ function buildCardRow(d) {
     </div>
     <span class="card-row-arrow">▼</span>
   `;
-
-
-
   const detail = document.createElement('div');
   detail.className = 'card-detail';
   detail.innerHTML = `
@@ -454,7 +607,6 @@ function buildCardRow(d) {
       ${detailRow('鑑定分數', v(d,'鑑定分數'))}
       ${detailRow('備註',     v(d,'備註'), true)}
     </div>
-    </div>
     <div class="detail-footer">
       <span class="detail-cert">查詢代碼&ensp;<strong>${v(d,'查詢代碼') || '—'}</strong></span>
       <div class="spacer"></div>
@@ -462,130 +614,185 @@ function buildCardRow(d) {
       <span class="verified-text">Authenticated</span>
     </div>
   `;
-
   header.addEventListener('click', () => {
     const open = detail.classList.toggle('open');
     header.classList.toggle('open', open);
   });
-
   wrap.appendChild(header);
   wrap.appendChild(detail);
   return wrap;
 }
+function renderGrading(results, code) {
+  const clientName = v(results[0], '客戶名稱') || '客戶';
+  const summaryEl = document.createElement('div');
+  summaryEl.className = 'summary-header';
+  summaryEl.innerHTML = `
+    <div class="summary-accent"></div>
+    <div class="summary-top">
+      <span class="summary-name">${clientName}</span>
+      <span class="summary-code">${code}</span>
+    </div>
+    <div class="summary-count">共 ${results.length} 張卡片紀錄</div>
+  `;
+  panelG.appendChild(summaryEl);
 
-async function doLookup() {
-  const code = input.value.trim().toUpperCase();
-  if (!code) { setStatus('請輸入查詢代碼', 'error'); return; }
-
-  container.innerHTML = '';
-  btn.disabled = true;
-  setStatus('查詢中⋯⋯', 'loading');
-
-  try {
-    const res  = await fetch(`${API_URL}?code=${encodeURIComponent(code)}`);
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-
-    if (data.error) {
-      setStatus('找不到此代碼，請確認後重新輸入。', 'error');
-      return;
-    }
-
-    const results = Array.isArray(data) ? data : [data];
-    setStatus('');
-
-    const clientName = v(results[0], '客戶名稱') || '客戶';
-
-    const summaryEl = document.createElement('div');
-    summaryEl.className = 'summary-header';
-    summaryEl.innerHTML = `
-      <div class="summary-accent"></div>
-      <div class="summary-top">
-        <span class="summary-name">${clientName}</span>
-        <span class="summary-code">${code}</span>
-      </div>
-      <div class="summary-count">共 ${results.length} 張卡片紀錄</div>
+  const groups = {};
+  results.forEach(d => {
+    const sheet = d['_分頁'] || '未分類';
+    if (!groups[sheet]) groups[sheet] = [];
+    groups[sheet].push(d);
+  });
+  Object.keys(groups).forEach((sheet, gi) => {
+    const cards = groups[sheet];
+    const groupEl = document.createElement('div');
+    groupEl.className = 'month-group';
+    groupEl.style.animationDelay = (gi * 0.07) + 's';
+    const toggle = document.createElement('button');
+    toggle.className = 'month-toggle';
+    toggle.innerHTML = `
+      <div class="month-accent"></div>
+      <span class="month-name">${sheet}</span>
+      <span class="month-count">${cards.length} 張</span>
+      <span class="month-arrow">▼</span>
     `;
-    container.appendChild(summaryEl);
-
-    const groups = {};
-    results.forEach(d => {
-      const sheet = d['_分頁'] || '未分類';
-      if (!groups[sheet]) groups[sheet] = [];
-      groups[sheet].push(d);
+    const groupImgs = [];
+    cards.forEach(d => {
+      if (v(d,'卡片圖片1')) groupImgs.push(v(d,'卡片圖片1'));
+      if (v(d,'卡片圖片2')) groupImgs.push(v(d,'卡片圖片2'));
     });
-
-    Object.keys(groups).forEach((sheet, gi) => {
-      const cards = groups[sheet];
-      const groupEl = document.createElement('div');
-      groupEl.className = 'month-group';
-      groupEl.style.animationDelay = (gi * 0.07) + 's';
-
-      const toggle = document.createElement('button');
-      toggle.className = 'month-toggle';
-      toggle.innerHTML = `
-        <div class="month-accent"></div>
-        <span class="month-name">${sheet}</span>
-        <span class="month-count">${cards.length} 張</span>
-        <span class="month-arrow">▼</span>
-      `;
-
-      // Collect all images from cards in this group
-      const groupImgs = [];
-      cards.forEach(d => {
-        if (v(d,'卡片圖片1')) groupImgs.push(v(d,'卡片圖片1'));
-        if (v(d,'卡片圖片2')) groupImgs.push(v(d,'卡片圖片2'));
-      });
-
-      // Photo section
-      const photoToggle = document.createElement('button');
-      photoToggle.className = 'photo-toggle';
-      photoToggle.innerHTML = `
-        <span class="photo-toggle-icon">▶</span>
-        <span class="photo-toggle-label">送鑑定圖片</span>
-        <span class="photo-toggle-count">${groupImgs.length} 張</span>
-      `;
-
-      const photoPanel = document.createElement('div');
-      photoPanel.className = 'photo-panel';
-      groupImgs.forEach((src, idx) => {
-        photoPanel.innerHTML += `<div class="card-img-wrap"><img src="${src}" alt="圖片${idx+1}" onclick="openLightbox('${src}')"><div class="card-img-label">圖片 ${idx+1}</div></div>`;
-      });
-
-      photoToggle.addEventListener('click', () => {
-        const open = photoPanel.classList.toggle('open');
-        photoToggle.classList.toggle('open', open);
-      });
-
-      const list = document.createElement('div');
-      list.className = 'card-list';
-      cards.forEach(d => list.appendChild(buildCardRow(d)));
-
-      toggle.addEventListener('click', () => {
-        const open = list.classList.toggle('open');
-        toggle.classList.toggle('open', open);
-      });
-
-      if (gi === 0) {
-        list.classList.add('open');
-        toggle.classList.add('open');
-      }
-
-      groupEl.appendChild(toggle);
-      if (groupImgs.length > 0) {
-        groupEl.appendChild(photoToggle);
-        groupEl.appendChild(photoPanel);
-      }
-      groupEl.appendChild(list);
-      container.appendChild(groupEl);
+    const photoToggle = document.createElement('button');
+    photoToggle.className = 'photo-toggle';
+    photoToggle.innerHTML = `
+      <span class="photo-toggle-icon">▶</span>
+      <span class="photo-toggle-label">送鑑定圖片</span>
+      <span class="photo-toggle-count">${groupImgs.length} 張</span>
+    `;
+    const photoPanel = document.createElement('div');
+    photoPanel.className = 'photo-panel';
+    groupImgs.forEach((src, idx) => {
+      photoPanel.innerHTML += `<div class="card-img-wrap"><img src="${src}" alt="圖片${idx+1}" onclick="openLightbox('${src}')"><div class="card-img-label">圖片 ${idx+1}</div></div>`;
     });
-
-  } catch {
-    setStatus('查詢失敗，請稍後再試。', 'error');
-  } finally {
-    btn.disabled = false;
+    photoToggle.addEventListener('click', () => {
+      const open = photoPanel.classList.toggle('open');
+      photoToggle.classList.toggle('open', open);
+    });
+    const list = document.createElement('div');
+    list.className = 'card-list';
+    cards.forEach(d => list.appendChild(buildCardRow(d)));
+    toggle.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+    });
+    if (gi === 0) { list.classList.add('open'); toggle.classList.add('open'); }
+    groupEl.appendChild(toggle);
+    if (groupImgs.length > 0) { groupEl.appendChild(photoToggle); groupEl.appendChild(photoPanel); }
+    groupEl.appendChild(list);
+    panelG.appendChild(groupEl);
+  });
+  if (results.some(d => gradingStage(v(d,'鑑定狀況')) >= 0)) {
+    const lg = document.createElement('div');
+    lg.className = 'rp-legend gr-legend';
+    lg.innerHTML = '<span><i style="background:#5FB04A"></i>已完成</span><span><i style="background:#F0B429"></i>目前階段</span><span><i style="background:#2a2a2a"></i>尚未開始</span>';
+    panelG.appendChild(lg);
   }
 }
+
+/* ───────── 修復進度 ───────── */
+let REPAIR = null;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function money(n) { return 'NT$ ' + Number(n).toLocaleString('en-US'); }
+
+function renderRepair(d) {
+  REPAIR = d;
+  const sum = el('div', 'summary-header');
+  sum.innerHTML = '<div class="summary-accent"></div>';
+  const top = el('div', 'summary-top');
+  top.appendChild(el('span', 'summary-name', d.name + ' 的修復委託'));
+  top.appendChild(el('span', 'summary-code', d.code));
+  sum.appendChild(top);
+
+  const bar = el('div', 'rp-month-bar');
+  bar.appendChild(el('span', 'rp-month-label', 'Month'));
+  const sel = el('select', 'rp-select');
+  sel.id = 'rpMonth';
+  d.months.forEach(m => {
+    const n = d.items.filter(it => it.month === m.key).length;
+    const o = el('option', null, m.label + '（' + n + ' 張）');
+    o.value = m.key;
+    sel.appendChild(o);
+  });
+  sel.disabled = d.months.length < 2;
+  sel.addEventListener('change', () => renderRepairMonth(sel.value));
+  bar.appendChild(sel);
+  sum.appendChild(bar);
+
+  const s = el('div', 'rp-summary'); s.id = 'rpSummary';
+  sum.appendChild(s);
+  panelR.appendChild(sum);
+
+  const list = el('div', 'rp-list'); list.id = 'rpList';
+  panelR.appendChild(list);
+
+  const legend = el('div', 'rp-legend');
+  [['#5FB04A', '已完成'], ['#F0B429', '目前階段'], ['#2a2a2a', '尚未開始']].forEach(x => {
+    const sp = el('span'); const i = el('i'); i.style.background = x[0]; sp.appendChild(i); sp.appendChild(document.createTextNode(x[1])); legend.appendChild(sp);
+  });
+  panelR.appendChild(legend);
+
+  const photo = el('a', 'rp-btn photo', '📷 查看修復照片'); photo.id = 'rpPhoto'; photo.target = '_blank'; photo.rel = 'noopener';
+  panelR.appendChild(photo);
+
+  if (!d.lineBound && d.lineAddUrl) {
+    const line = el('a', 'rp-btn line', '加入 LINE 好友，修復進度自動通知');
+    line.href = d.lineAddUrl; line.target = '_blank'; line.rel = 'noopener';
+    panelR.appendChild(line);
+    panelR.appendChild(el('p', 'rp-hint', '加入後傳送你的查詢代碼即可完成綁定'));
+  }
+
+  renderRepairMonth(d.months.length ? d.months[0].key : '');
+}
+
+function renderRepairMonth(key) {
+  const d = REPAIR, last = d.stages.length - 1;
+  const items = d.items.filter(it => it.month === key);
+  const total = items.reduce((s, it) => s + (it.amount === '' || it.amount == null ? 0 : Number(it.amount)), 0);
+
+  const s = document.getElementById('rpSummary');
+  s.innerHTML = '';
+  s.appendChild(el('span', null, '共 ' + items.length + ' 張卡片'));
+  if (total) { const t = el('span', null, '合計 '); t.appendChild(el('b', null, money(total))); s.appendChild(t); }
+
+  const list = document.getElementById('rpList');
+  list.innerHTML = '';
+  items.forEach(it => {
+    const idx = it.stageIndex;
+    const row = el('div', 'rp-item');
+    const top = el('div', 'rp-top');
+    top.appendChild(el('div', 'rp-name', it.card || '卡片'));
+    const has = it.amount !== '' && it.amount != null;
+    top.appendChild(el('div', 'rp-amt' + (has ? '' : ' none'), has ? money(it.amount) : '待報價'));
+    row.appendChild(top);
+
+    const st = el('div', 'rp-status');
+    const dots = el('div', 'rp-dots');
+    d.stages.forEach((name, i) => {
+      const sp = el('span', (i < idx || (i === idx && idx === last)) ? 'done' : (i === idx ? 'now' : ''));
+      sp.title = name; dots.appendChild(sp);
+    });
+    st.appendChild(dots);
+    st.appendChild(el('span', 'rp-st' + (idx === last ? ' fin' : ''), it.status));
+    row.appendChild(st);
+    if (it.note) row.appendChild(el('div', 'rp-note', it.note));
+    list.appendChild(row);
+  });
+
+  const photo = (items.find(it => /^https:\/\//.test(it.photo || '')) || {}).photo;
+  const pb = document.getElementById('rpPhoto');
+  pb.style.display = photo ? 'block' : 'none';
+  if (photo) pb.href = photo;
+}
+
+/* ───────── 圖片放大 ───────── */
 function openLightbox(src) {
   document.getElementById('lightboxImg').src = src;
   document.getElementById('lightbox').classList.add('open');
@@ -593,6 +800,10 @@ function openLightbox(src) {
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
 }
+
+/* 網址帶 ?code= 就自動查詢 */
+const q = new URLSearchParams(location.search).get('code');
+if (q) { input.value = q; document.getElementById('clearBtn').classList.add('visible'); doLookup(); }
 </script>
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" onclick="closeLightbox()">✕</button>
