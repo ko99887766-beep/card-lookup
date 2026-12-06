@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Show卡修卡 — 鑑定與修復查詢</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -295,15 +297,15 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
 
 /* ── 修復進度 ── */
 .rp-month-bar { display:flex; align-items:center; gap:1rem; padding:1rem 1.5rem; border-top:1px solid var(--gold-line); }
-.rp-month-label { font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.3em; color:var(--gold-dim); text-transform:uppercase; white-space:nowrap; }
+.rp-month-label { font-family:'Noto Serif TC',serif; font-size:13px; letter-spacing:.15em; color:var(--gold-dim); text-transform:uppercase; white-space:nowrap; }
 .rp-select { flex:1; appearance:none; -webkit-appearance:none; background:var(--bg-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; color:var(--ink); border:1px solid var(--gold-dim); border-radius:0; padding:.75rem 2.5rem .75rem 1rem; font-family:'Noto Serif TC',serif; font-size:15px; letter-spacing:.05em; }
 .rp-select:focus { outline:none; border-color:var(--gold); }
 .rp-select:disabled { opacity:1; }
 .rp-summary { display:flex; justify-content:space-between; align-items:baseline; padding:.75rem 1.5rem; border-top:1px solid rgba(201,168,76,0.08); font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.2em; color:var(--ink-mid); }
+.rp-summary .rp-count { font-family:'Noto Serif TC',serif; font-size:15px; letter-spacing:.08em; color:var(--ink); }
 .rp-summary b { font-size:17px; color:#E8D4A0; font-weight:600; letter-spacing:.05em; }
 .rp-list { border:1px solid var(--gold-line); background:var(--bg-2); animation:riseIn .4s cubic-bezier(0.22,1,0.36,1) both; }
 .rp-item { padding:1rem 1.5rem; border-top:1px solid rgba(201,168,76,0.08); }
-.rp-item:first-child { border-top:none; }
 .rp-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
 .rp-name { font-size:16px; font-weight:600; letter-spacing:.03em; line-height:1.45; word-break:break-all; }
 .rp-amt { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:#E8D4A0; white-space:nowrap; letter-spacing:.03em; }
@@ -333,6 +335,35 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
 .gr-st.fin { color:#7DD98A; }
 .gr-co { font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:.1em; color:var(--gold-dim); }
 .gr-legend { margin-top:.25rem; }
+
+/* ══════ 米白配金（B 版） ══════ */
+:root {
+  --gold:#A8842F; --gold-dim:#8A6B2A; --gold-pale:rgba(168,132,47,0.10); --gold-line:rgba(168,132,47,0.32);
+  --bg:#F6F1E7; --bg-2:#FFFDF8; --bg-3:#F3ECDD; --bg-4:#EBE1CD;
+  --ink:#2B2118; --ink-mid:#6B5D4D; --ink-dim:#9A8B78;
+}
+body { background:var(--bg); }
+.header-glow { background:radial-gradient(ellipse at center, rgba(168,132,47,0.12) 0%, transparent 70%); }
+.code-input { color:var(--ink); }
+.lookup-btn { background:#B8923A; color:#FFFDF8; }
+.lookup-btn:hover { background:#A8842F; }
+.month-name, .photo-toggle-label, .photo-toggle-icon, .grade-num, .tab.active, .rp-amt, .rp-summary b, .rp-note { color:#7A5C1E; }
+.tab.active { background:var(--bg-3); }
+.card-tag { color:var(--ink-mid); }
+.payment-badge.paid   { background:rgba(74,138,90,0.10); color:#2F7A3A; border-color:rgba(74,138,90,0.45); }
+.payment-badge.unpaid { background:rgba(176,74,74,0.08); color:#B04A4A; border-color:rgba(176,74,74,0.4); }
+.payment-badge.pending { color:var(--gold-dim); }
+.rp-dots span { background:#E6DDCC; border-color:#CFC3AE; }
+.rp-dots span.done { background:#4E9A3E; border-color:#3D7D30; }
+.rp-dots span.now { background:#D99A12; border-color:#A87508; }
+.rp-st.fin, .verified-text { color:#3D7D30; }
+.verified-dot { background:#4E9A3E; }
+.rp-select { background-color:var(--bg-3); color:var(--ink); }
+.status.error { color:#B04A4A; }
+.rp-legend span:nth-child(3) i { background:#E6DDCC !important; border:1px solid #CFC3AE; }
+.rp-btn.photo { color:#7A5C1E; }
+.photo-toggle { background:rgba(168,132,47,0.08); }
+.lightbox { background:rgba(43,33,24,0.88); }
 </style>
 </head>
 <body>
@@ -364,8 +395,8 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
   <p class="status" id="statusMsg"></p>
 
   <div class="tabs" id="tabs" style="display:none">
-    <button class="tab" id="tabGrading" onclick="switchTab('grading')">鑑定報告<span class="tab-count" id="countGrading"></span></button>
-    <button class="tab" id="tabRepair" onclick="switchTab('repair')">修復進度<span class="tab-count" id="countRepair"></span></button>
+    <button class="tab" id="tabGrading" onclick="userTab('grading')">鑑定報告<span class="tab-count" id="countGrading"></span></button>
+    <button class="tab" id="tabRepair" onclick="userTab('repair')">修復進度<span class="tab-count" id="countRepair"></span></button>
   </div>
   <div class="panel" id="panelGrading"></div>
   <div class="panel" id="panelRepair"></div>
@@ -454,6 +485,7 @@ function setStatus(msg, type = '') {
   if (type === 'loading') statusEl.innerHTML = '<div class="spinner"></div>' + msg;
   else statusEl.textContent = msg;
 }
+function userTab(which) { USER_SWITCHED = true; switchTab(which); }
 function switchTab(which) {
   document.getElementById('tabGrading').classList.toggle('active', which === 'grading');
   document.getElementById('tabRepair').classList.toggle('active', which === 'repair');
@@ -468,56 +500,93 @@ async function getJSON(url) {
   return res.json();
 }
 
+// 查過的代碼先存在瀏覽器 10 分鐘，再查時先秒顯示，背景再更新
+const CACHE_MS = 10 * 60 * 1000;
+function cacheGet(code) {
+  try { const c = JSON.parse(sessionStorage.getItem('sk_' + code) || 'null'); return c && Date.now() - c.t < CACHE_MS ? c : null; } catch (e) { return null; }
+}
+function cacheSet(code, part, value) {
+  try { const c = cacheGet(code) || { t: Date.now() }; c[part] = value; c.t = Date.now(); sessionStorage.setItem('sk_' + code, JSON.stringify(c)); } catch (e) {}
+}
+
+let LOOKUP_ID = 0, USER_SWITCHED = false, CUR = { g: null, r: null, code: '' };
+
+function showResults(code) {
+  const g = CUR.g, r = CUR.r;
+  document.getElementById('tabGrading').style.display = g ? '' : 'none';
+  document.getElementById('tabRepair').style.display = r ? '' : 'none';
+  document.getElementById('countGrading').textContent = g ? g.length + ' 張' : '';
+  document.getElementById('countRepair').textContent = r ? r.items.length + ' 張' : '';
+  if (!g && !r) { document.getElementById('tabs').style.display = 'none'; return; }
+  document.getElementById('tabs').style.display = 'flex';
+  if (USER_SWITCHED && ((panelG.classList.contains('active') && g) || (panelR.classList.contains('active') && r))) return;
+  // 預設分頁：網址有指定就照網址；修卡還在進行中就先看修復進度
+  const want = new URLSearchParams(location.search).get('tab');
+  const last = r ? r.stages.length - 1 : 0;
+  const repairActive = r && r.items.some(it => it.stageIndex < last);
+  let first = g ? 'grading' : 'repair';
+  if (r && (want === 'repair' || repairActive)) first = 'repair';
+  if (g && want === 'grading') first = 'grading';
+  switchTab(first);
+}
+
+function setGrading(list, code) {
+  panelG.innerHTML = '';
+  CUR.g = list && list.length ? list : null;
+  if (CUR.g) renderGrading(CUR.g, code);
+}
+function setRepair(data) {
+  panelR.innerHTML = '';
+  CUR.r = data && data.ok ? data : null;
+  if (CUR.r) renderRepair(CUR.r);
+}
+
 async function doLookup() {
   const code = input.value.trim().toUpperCase().replace(/\s/g, '');
   if (!code) { setStatus('請輸入查詢代碼', 'error'); return; }
   input.value = code;
+  const id = ++LOOKUP_ID;
+  USER_SWITCHED = false;
+  CUR = { g: null, r: null, code };
   resetResults();
+  try { history.replaceState(null, '', '?code=' + encodeURIComponent(code) + (new URLSearchParams(location.search).get('tab') ? '&tab=' + new URLSearchParams(location.search).get('tab') : '')); } catch (e) {}
+
+  // 1. 有快取就先秒顯示
+  const cached = cacheGet(code);
+  if (cached && (cached.g || cached.r)) {
+    setGrading(cached.g, code); setRepair(cached.r); showResults(code);
+    setStatus('');
+  } else {
+    setStatus('查詢中⋯⋯', 'loading');
+  }
   btn.disabled = true;
-  setStatus('查詢中⋯⋯', 'loading');
 
-  const jobs = [
-    getJSON(`${GRADING_API}?code=${encodeURIComponent(code)}`),
-    REPAIR_API ? getJSON(`${REPAIR_API}?action=lookup&code=${encodeURIComponent(code)}`) : Promise.resolve(null)
-  ];
-  const [g, r] = await Promise.allSettled(jobs);
-  btn.disabled = false;
+  // 2. 兩邊同時查，哪邊先回來就先顯示
+  let doneG = false, doneR = !REPAIR_API, failG = false, failR = false;
+  const finish = () => {
+    if (id !== LOOKUP_ID || !(doneG && doneR)) return;
+    btn.disabled = false;
+    if (!CUR.g && !CUR.r) setStatus((failG && (failR || !REPAIR_API)) ? '查詢失敗，請稍後再試。' : '找不到此代碼，請確認後重新輸入。', 'error');
+    else setStatus('');
+  };
 
-  // 鑑定結果
-  let grading = [];
-  if (g.status === 'fulfilled' && g.value && !g.value.error) {
-    grading = Array.isArray(g.value) ? g.value : [g.value];
+  getJSON(`${GRADING_API}?code=${encodeURIComponent(code)}`).then(v => {
+    if (id !== LOOKUP_ID) return;
+    const list = v && !v.error ? (Array.isArray(v) ? v : [v]) : [];
+    cacheSet(code, 'g', list);
+    setGrading(list, code); showResults(code);
+    if (CUR.g) setStatus(doneR ? '' : '修復進度載入中⋯⋯', doneR ? '' : 'loading');
+  }).catch(() => { failG = true; }).finally(() => { doneG = true; finish(); });
+
+  if (REPAIR_API) {
+    getJSON(`${REPAIR_API}?action=lookup&code=${encodeURIComponent(code)}`).then(v => {
+      if (id !== LOOKUP_ID) return;
+      const data = v && v.ok ? v : null;
+      cacheSet(code, 'r', data);
+      setRepair(data); showResults(code);
+      if (CUR.r) setStatus(doneG ? '' : '鑑定報告載入中⋯⋯', doneG ? '' : 'loading');
+    }).catch(() => { failR = true; }).finally(() => { doneR = true; finish(); });
   }
-  // 修卡結果
-  const repair = (r.status === 'fulfilled' && r.value && r.value.ok) ? r.value : null;
-
-  if (!grading.length && !repair) {
-    const bothFailed = g.status === 'rejected' && (!REPAIR_API || r.status === 'rejected');
-    setStatus(bothFailed ? '查詢失敗，請稍後再試。' : '找不到此代碼，請確認後重新輸入。', 'error');
-    return;
-  }
-  setStatus('');
-
-  if (grading.length) renderGrading(grading, code);
-  if (repair) renderRepair(repair);
-
-  const tabs = document.getElementById('tabs');
-  document.getElementById('tabGrading').style.display = grading.length ? '' : 'none';
-  document.getElementById('tabRepair').style.display = repair ? '' : 'none';
-  document.getElementById('countGrading').textContent = grading.length ? grading.length + ' 張' : '';
-  document.getElementById('countRepair').textContent = repair ? repair.items.length + ' 張' : '';
-  tabs.style.display = 'flex';
-
-  // 預設分頁：網址有指定就照網址；否則修卡還在進行中就先看修復進度
-  const want = new URLSearchParams(location.search).get('tab');
-  const last = repair ? repair.stages.length - 1 : 0;
-  const repairActive = repair && repair.items.some(it => it.stageIndex < last);
-  let first = grading.length ? 'grading' : 'repair';
-  if (repair && (want === 'repair' || repairActive)) first = 'repair';
-  if (grading.length && want === 'grading') first = 'grading';
-  switchTab(first);
-
-  try { history.replaceState(null, '', '?code=' + encodeURIComponent(code)); } catch (e) {}
 }
 
 /* ───────── 鑑定報告（沿用原本的顯示方式） ───────── */
@@ -704,34 +773,78 @@ function money(n) { return 'NT$ ' + Number(n).toLocaleString('en-US'); }
 
 function renderRepair(d) {
   REPAIR = d;
+  const last = d.stages.length - 1;
+
+  // 上方總覽（跟鑑定報告一樣）
   const sum = el('div', 'summary-header');
   sum.innerHTML = '<div class="summary-accent"></div>';
   const top = el('div', 'summary-top');
   top.appendChild(el('span', 'summary-name', d.name + ' 的修復委託'));
   top.appendChild(el('span', 'summary-code', d.code));
   sum.appendChild(top);
-
-  const bar = el('div', 'rp-month-bar');
-  bar.appendChild(el('span', 'rp-month-label', 'Month'));
-  const sel = el('select', 'rp-select');
-  sel.id = 'rpMonth';
-  d.months.forEach(m => {
-    const n = d.items.filter(it => it.month === m.key).length;
-    const o = el('option', null, m.label + '（' + n + ' 張）');
-    o.value = m.key;
-    sel.appendChild(o);
-  });
-  sel.disabled = d.months.length < 2;
-  sel.addEventListener('change', () => renderRepairMonth(sel.value));
-  bar.appendChild(sel);
-  sum.appendChild(bar);
-
-  const s = el('div', 'rp-summary'); s.id = 'rpSummary';
-  sum.appendChild(s);
+  sum.appendChild(el('div', 'summary-count', '共 ' + d.items.length + ' 張卡片紀錄'));
   panelR.appendChild(sum);
 
-  const list = el('div', 'rp-list'); list.id = 'rpList';
-  panelR.appendChild(list);
+  // 每個委託月份一個折疊區塊，例如 202611（3 張）
+  d.months.forEach((m, gi) => {
+    const items = d.items.filter(it => it.month === m.key);
+    const total = items.reduce((s, it) => s + (it.amount === '' || it.amount == null ? 0 : Number(it.amount)), 0);
+
+    const group = el('div', 'month-group');
+    group.style.animationDelay = (gi * 0.07) + 's';
+
+    const toggle = el('button', 'month-toggle');
+    toggle.appendChild(el('div', 'month-accent'));
+    toggle.appendChild(el('span', 'month-name', m.label));
+    toggle.appendChild(el('span', 'month-count', items.length + ' 張'));
+    toggle.appendChild(el('span', 'month-arrow', '▼'));
+    group.appendChild(toggle);
+
+    const photo = (items.find(it => /^https:\/\//.test(it.photo || '')) || {}).photo;
+    if (photo) {
+      const pl = el('a', 'photo-toggle');
+      pl.href = photo; pl.target = '_blank'; pl.rel = 'noopener'; pl.style.textDecoration = 'none';
+      pl.appendChild(el('span', 'photo-toggle-icon', '▶'));
+      pl.appendChild(el('span', 'photo-toggle-label', '查看修復照片'));
+      group.appendChild(pl);
+    }
+
+    const list = el('div', 'card-list');
+    items.forEach(it => {
+      const idx = it.stageIndex;
+      const row = el('div', 'rp-item');
+      const t = el('div', 'rp-top');
+      t.appendChild(el('div', 'rp-name', it.card || '卡片'));
+      const has = it.amount !== '' && it.amount != null;
+      t.appendChild(el('div', 'rp-amt' + (has ? '' : ' none'), has ? money(it.amount) : '待報價'));
+      row.appendChild(t);
+      const st = el('div', 'rp-status');
+      const dots = el('div', 'rp-dots');
+      d.stages.forEach((name, i) => {
+        const sp = el('span', (i < idx || (i === idx && idx === last)) ? 'done' : (i === idx ? 'now' : ''));
+        sp.title = name; dots.appendChild(sp);
+      });
+      st.appendChild(dots);
+      st.appendChild(el('span', 'rp-st' + (idx === last ? ' fin' : ''), it.status));
+      row.appendChild(st);
+      if (it.note) row.appendChild(el('div', 'rp-note', it.note));
+      list.appendChild(row);
+    });
+    if (total) {
+      const f = el('div', 'rp-summary');
+      f.appendChild(el('span', null, '本月合計'));
+      f.appendChild(el('b', null, money(total)));
+      list.appendChild(f);
+    }
+    group.appendChild(list);
+
+    toggle.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+    });
+    if (gi === 0) { list.classList.add('open'); toggle.classList.add('open'); }
+    panelR.appendChild(group);
+  });
 
   const legend = el('div', 'rp-legend');
   [['#5FB04A', '已完成'], ['#F0B429', '目前階段'], ['#2a2a2a', '尚未開始']].forEach(x => {
@@ -739,57 +852,12 @@ function renderRepair(d) {
   });
   panelR.appendChild(legend);
 
-  const photo = el('a', 'rp-btn photo', '📷 查看修復照片'); photo.id = 'rpPhoto'; photo.target = '_blank'; photo.rel = 'noopener';
-  panelR.appendChild(photo);
-
   if (!d.lineBound && d.lineAddUrl) {
     const line = el('a', 'rp-btn line', '加入 LINE 好友，修復進度自動通知');
     line.href = d.lineAddUrl; line.target = '_blank'; line.rel = 'noopener';
     panelR.appendChild(line);
     panelR.appendChild(el('p', 'rp-hint', '加入後傳送你的查詢代碼即可完成綁定'));
   }
-
-  renderRepairMonth(d.months.length ? d.months[0].key : '');
-}
-
-function renderRepairMonth(key) {
-  const d = REPAIR, last = d.stages.length - 1;
-  const items = d.items.filter(it => it.month === key);
-  const total = items.reduce((s, it) => s + (it.amount === '' || it.amount == null ? 0 : Number(it.amount)), 0);
-
-  const s = document.getElementById('rpSummary');
-  s.innerHTML = '';
-  s.appendChild(el('span', null, '共 ' + items.length + ' 張卡片'));
-  if (total) { const t = el('span', null, '合計 '); t.appendChild(el('b', null, money(total))); s.appendChild(t); }
-
-  const list = document.getElementById('rpList');
-  list.innerHTML = '';
-  items.forEach(it => {
-    const idx = it.stageIndex;
-    const row = el('div', 'rp-item');
-    const top = el('div', 'rp-top');
-    top.appendChild(el('div', 'rp-name', it.card || '卡片'));
-    const has = it.amount !== '' && it.amount != null;
-    top.appendChild(el('div', 'rp-amt' + (has ? '' : ' none'), has ? money(it.amount) : '待報價'));
-    row.appendChild(top);
-
-    const st = el('div', 'rp-status');
-    const dots = el('div', 'rp-dots');
-    d.stages.forEach((name, i) => {
-      const sp = el('span', (i < idx || (i === idx && idx === last)) ? 'done' : (i === idx ? 'now' : ''));
-      sp.title = name; dots.appendChild(sp);
-    });
-    st.appendChild(dots);
-    st.appendChild(el('span', 'rp-st' + (idx === last ? ' fin' : ''), it.status));
-    row.appendChild(st);
-    if (it.note) row.appendChild(el('div', 'rp-note', it.note));
-    list.appendChild(row);
-  });
-
-  const photo = (items.find(it => /^https:\/\//.test(it.photo || '')) || {}).photo;
-  const pb = document.getElementById('rpPhoto');
-  pb.style.display = photo ? 'block' : 'none';
-  if (photo) pb.href = photo;
 }
 
 /* ───────── 圖片放大 ───────── */
