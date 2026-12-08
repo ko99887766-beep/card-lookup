@@ -366,6 +366,11 @@ body { background:var(--bg); }
 .lightbox { background:rgba(43,33,24,0.88); }
 
 /* ══════ 好讀版調整 ══════ */
+#lineBox { margin-top:1.25rem; }
+#lineBox .rp-hint { margin-top:.5rem; }
+.why-title { text-transform:none; letter-spacing:.2em; }
+.status.error { display:block; line-height:1.8; }
+.status a { color:#06A847; font-weight:600; text-decoration:underline; font-family:"Noto Serif TC",serif; margin-left:4px; }
 :root { --ink-mid:#55493C; --ink-dim:#7D6F5E; }
 /* 數字改成一般等高的寫法（原本 2、6、1 會高低不齊） */
 body, .code-input, .summary-code, .month-name, .month-count, .grade-num, .grade-sub, .card-tag, .summary-count, .rp-amt, .rp-summary, .tab-count, .detail-cert, .photo-toggle-label, .lookup-eyebrow {
@@ -407,11 +412,9 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
   </div>
   <p class="brand-en">Show Card Restoration &amp; Authentication</p>
   <h1 class="brand-zh">Show卡修卡 查詢中心</h1>
-  <p class="brand-tagline">Professional Card Grading &amp; Restoration</p>
 </header>
 
 <main>
-  <p class="lookup-eyebrow">Authentication &amp; Restoration Lookup</p>
   <p class="lookup-desc">輸入您的專屬代碼，查詢鑑定報告與修復進度</p>
 
   <div class="input-wrap">
@@ -430,10 +433,15 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
   </div>
   <div class="panel" id="panelGrading"></div>
   <div class="panel" id="panelRepair"></div>
+
+  <div id="lineBox" style="display:none">
+    <a class="rp-btn line" id="lineBtn" target="_blank" rel="noopener">加入 LINE 好友，鑑定・修復進度自動通知</a>
+    <p class="rp-hint" id="lineHint">加入後傳送你的查詢代碼即可完成綁定</p>
+  </div>
 </main>
 <section class="why-section">
   <div class="why-inner">
-    <p class="why-title">為什麼選擇Show卡</p>
+    <p class="why-title">為什麼選擇 Show卡修卡</p>
     <div class="why-grid">
       <div class="why-item">
         <div class="why-icon">🔍</div>
@@ -448,7 +456,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
       <div class="why-item">
         <div class="why-icon">📋</div>
         <div class="why-label">專屬代碼查詢</div>
-        <div class="why-desc">專屬代碼即時查詢，鑑定進度一目瞭然</div>
+        <div class="why-desc">專屬代碼即時查詢，鑑定與修復進度一目瞭然</div>
       </div>
     </div>
   </div>
@@ -456,11 +464,11 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
 
 <section class="cta-section">
   <div class="cta-divider">
-    <span class="cta-divider-text">立即委託鑑定</span>
+    <span class="cta-divider-text">立即委託鑑定・修復</span>
   </div>
   <div class="cta-card">
     <p class="cta-eyebrow">Commission Your Cards</p>
-    <h2 class="cta-title">讓您的卡牌獲得最高評價</h2>
+    <h2 class="cta-title">讓您的珍藏卡牌重現最佳狀態</h2>
     <p class="cta-desc">專業修復 × 專業卡牌評估，為您的珍藏卡牌創造最高價值<br>立即透過 LINE 聯繫，獲得專屬評估報價</p>
     <div class="cta-features">
       <span class="cta-feature">免費諮詢評估</span>
@@ -507,6 +515,7 @@ function clearInput() {
 }
 function resetResults() {
   panelG.innerHTML = ''; panelR.innerHTML = '';
+  document.getElementById('lineBox').style.display = 'none';
   panelG.classList.remove('active'); panelR.classList.remove('active');
   document.getElementById('tabs').style.display = 'none';
 }
@@ -539,10 +548,19 @@ function cacheSet(code, part, value) {
   try { const c = cacheGet(code) || { t: Date.now() }; c[part] = value; c.t = Date.now(); sessionStorage.setItem('sk_' + code, JSON.stringify(c)); } catch (e) {}
 }
 
-let LOOKUP_ID = 0, USER_SWITCHED = false, CUR = { g: null, r: null, code: '' };
+let LOOKUP_ID = 0, USER_SWITCHED = false, CUR = { g: null, r: null, code: '' }, LINE_INFO = { bound: false, url: '' };
+const DEFAULT_LINE_URL = 'https://lin.ee/9r7gQqJ';
+function showLine() {
+  const box = document.getElementById('lineBox');
+  const url = LINE_INFO.url || DEFAULT_LINE_URL;
+  const show = (CUR.g || CUR.r) && !LINE_INFO.bound;
+  box.style.display = show ? 'block' : 'none';
+  if (show) document.getElementById('lineBtn').href = url;
+}
 
 function showResults(code) {
   const g = CUR.g, r = CUR.r;
+  showLine();
   document.getElementById('tabGrading').style.display = g ? '' : 'none';
   document.getElementById('tabRepair').style.display = r ? '' : 'none';
   document.getElementById('countGrading').textContent = g ? g.length + ' 張' : '';
@@ -583,6 +601,7 @@ async function doLookup() {
 
   // 1. 有快取就先秒顯示
   const cached = cacheGet(code);
+  LINE_INFO = { bound: !!(cached && cached.r && cached.r.lineBound), url: (cached && cached.r && cached.r.lineAddUrl) || '' };
   if (cached && (cached.g || cached.r)) {
     setGrading(cached.g, code); setRepair(cached.r); showResults(code);
     setStatus('');
@@ -596,7 +615,15 @@ async function doLookup() {
   const finish = () => {
     if (id !== LOOKUP_ID || !(doneG && doneR)) return;
     btn.disabled = false;
-    if (!CUR.g && !CUR.r) setStatus((failG && (failR || !REPAIR_API)) ? '查詢失敗，請稍後再試。' : '找不到此代碼，請確認後重新輸入。', 'error');
+    if (!CUR.g && !CUR.r) {
+      if (failG && (failR || !REPAIR_API)) setStatus('查詢失敗，請稍後再試。', 'error');
+      else {
+        setStatus('', 'error');
+        statusEl.appendChild(document.createTextNode('找不到此代碼，請確認是否輸入正確。若有疑問，歡迎'));
+        const a = document.createElement('a'); a.href = LINE_INFO.url || DEFAULT_LINE_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '加入 LINE 詢問';
+        statusEl.appendChild(a);
+      }
+    }
     else setStatus('');
   };
 
@@ -612,6 +639,7 @@ async function doLookup() {
     getJSON(`${REPAIR_API}?action=lookup&code=${encodeURIComponent(code)}`).then(v => {
       if (id !== LOOKUP_ID) return;
       const data = v && v.ok ? v : null;
+      if (v) LINE_INFO = { bound: !!v.lineBound, url: v.lineAddUrl || '' };
       cacheSet(code, 'r', data);
       setRepair(data); showResults(code);
       if (CUR.r) setStatus(doneG ? '' : '鑑定報告載入中⋯⋯', doneG ? '' : 'loading');
@@ -710,7 +738,7 @@ function buildCardRow(d) {
       <span class="detail-cert">查詢代碼&ensp;<strong>${v(d,'查詢代碼') || '—'}</strong></span>
       <div class="spacer"></div>
       <div class="verified-dot"></div>
-      <span class="verified-text">Authenticated</span>
+      <span class="verified-text">已驗證</span>
     </div>
   `;
   header.addEventListener('click', () => {
@@ -882,12 +910,6 @@ function renderRepair(d) {
   });
   panelR.appendChild(legend);
 
-  if (!d.lineBound && d.lineAddUrl) {
-    const line = el('a', 'rp-btn line', '加入 LINE 好友，修復進度自動通知');
-    line.href = d.lineAddUrl; line.target = '_blank'; line.rel = 'noopener';
-    panelR.appendChild(line);
-    panelR.appendChild(el('p', 'rp-hint', '加入後傳送你的查詢代碼即可完成綁定'));
-  }
 }
 
 /* ───────── 圖片放大 ───────── */
