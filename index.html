@@ -419,6 +419,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
 .gr-photo span{font-size:12px;color:var(--ink-dim)}
 .pack-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#F6EEDD}
 body.pack-open{overflow:hidden}
+.payment-badge.fee{font-feature-settings:"lnum";white-space:nowrap}
 .card-row-header.no-expand{cursor:default}
 .card-row-header.is-sealed{cursor:pointer}
 .card-no{font-size:.78em;font-weight:400;color:var(--ink-dim,#8a7a63);margin-left:8px;letter-spacing:.02em;white-space:nowrap}
@@ -677,6 +678,15 @@ function v(d, k) {
   const val = d[k];
   return (val !== undefined && val !== null && String(val).trim() !== '') ? String(val).trim() : null;
 }
+function feeBadge(fee, status) {
+  fee = String(fee || '').trim();
+  if (!fee) return '';
+  const n = Number(fee.replace(/[^\d.]/g, ''));
+  const txt = n ? 'NT$ ' + n.toLocaleString('en-US') : fee;
+  const st = String(status || '');
+  const cls = /未付|未繳|unpaid/i.test(st) ? 'unpaid' : (/已付|完成|paid/i.test(st) ? 'paid' : 'pending');
+  return `<span class="payment-badge fee ${cls}">${escA(txt)}</span>`;
+}
 function paymentBadge(status) {
   if (!status) return '';
   const s = status.toLowerCase();
@@ -741,7 +751,7 @@ function buildCardRow(d) {
       ${pic ? `<button class="gr-pic" type="button" data-src="${escA(pic)}">查看出分照片 ›</button>` : ''}
     </div>
     <span class="card-row-tags">
-      ${payment ? paymentBadge(payment) : ''}
+      ${feeBadge(v(d,'鑑定費用'), payment)}
     </span>
     <div class="grade-badge${sealed ? ' sealed' : ''}">
       <span class="grade-num">${escA(grade || '—')}</span>
