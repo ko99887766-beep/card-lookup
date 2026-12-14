@@ -419,6 +419,9 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
 .gr-photo span{font-size:12px;color:var(--ink-dim)}
 .pack-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#F6EEDD}
 body.pack-open{overflow:hidden}
+.month-st{margin-left:auto;margin-right:10px;font-size:12px;color:var(--ink-dim,#8a7a63);white-space:nowrap;letter-spacing:.02em}
+.month-st.gift{color:#7A5C1E;background:linear-gradient(135deg,#F7E6B0,#D9B45A);padding:3px 9px;border-radius:12px;font-weight:700}
+.month-st + .month-count{margin-left:0}
 .payment-badge.fee{font-feature-settings:"lnum";white-space:nowrap}
 .card-row-header.no-expand{cursor:default}
 .card-row-header.is-sealed{cursor:pointer}
@@ -798,8 +801,14 @@ function renderGrading(results, code) {
     if (!groups[sheet]) groups[sheet] = [];
     groups[sheet].push(d);
   });
-  Object.keys(groups).forEach((sheet, gi) => {
+  const monthNum = k => Number(String(k).replace(/\D/g, '')) || 0;
+  Object.keys(groups).sort((a, b) => monthNum(b) - monthNum(a)).forEach((sheet, gi) => {
     const cards = groups[sheet];
+    const nSealed = cards.filter(isSealed).length;
+    const stIdx = cards.map(d => gradingStage(v(d,'鑑定狀況'))).filter(i => i >= 0);
+    const minSt = stIdx.length ? Math.min.apply(null, stIdx) : -1;
+    const monthSt = nSealed ? `<span class="month-st gift">🎁 ${nSealed} 張待開</span>`
+      : (minSt >= 0 ? `<span class="month-st">${escA(stageLabel(GRADING_STAGES[minSt], v(cards[0],'鑑定公司')))}</span>` : '');
     const groupEl = document.createElement('div');
     groupEl.className = 'month-group';
     groupEl.style.animationDelay = (gi * 0.07) + 's';
@@ -807,7 +816,8 @@ function renderGrading(results, code) {
     toggle.className = 'month-toggle';
     toggle.innerHTML = `
       <div class="month-accent"></div>
-      <span class="month-name">${sheet}</span>
+      <span class="month-name">${escA(sheet)}</span>
+      ${monthSt}
       <span class="month-count">${cards.length} 張</span>
       <span class="month-arrow">▼</span>
     `;
@@ -839,7 +849,6 @@ function renderGrading(results, code) {
       const open = list.classList.toggle('open');
       toggle.classList.toggle('open', open);
     });
-    if (gi === 0) { list.classList.add('open'); toggle.classList.add('open'); }
     groupEl.appendChild(toggle);
     if (groupImgs.length > 0) { groupEl.appendChild(photoToggle); groupEl.appendChild(photoPanel); }
     groupEl.appendChild(list);
@@ -914,7 +923,7 @@ function renderRepair(d) {
   panelR.appendChild(sum);
 
   // 每個委託月份一個折疊區塊，例如 202611（3 張）
-  d.months.forEach((m, gi) => {
+  d.months.slice().sort((a, b) => (Number(String(b.key).replace(/\D/g, '')) || 0) - (Number(String(a.key).replace(/\D/g, '')) || 0)).forEach((m, gi) => {
     const items = d.items.filter(it => it.month === m.key);
     const total = items.reduce((s, it) => s + (it.amount === '' || it.amount == null ? 0 : Number(it.amount)), 0);
 
@@ -970,7 +979,6 @@ function renderRepair(d) {
       const open = list.classList.toggle('open');
       toggle.classList.toggle('open', open);
     });
-    if (gi === 0) { list.classList.add('open'); toggle.classList.add('open'); }
     panelR.appendChild(group);
   });
 
