@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -428,6 +428,38 @@ body.pack-open{overflow:hidden}
 .card-no{font-size:.78em;font-weight:400;color:var(--ink-dim,#8a7a63);margin-left:8px;letter-spacing:.02em;white-space:nowrap}
 .gr-pic{margin-top:6px;padding:0;border:0;background:none;color:#A8842F;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.pack-banner,.pb-gift{animation:none}}
+
+/* ===== 好讀字體：資料用無襯線黑體，標題保留襯線 ===== */
+:root{--sans:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'PingFang TC','Heiti TC',sans-serif}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.card-row-main,.card-row-name,.card-no,.gr-status,.gr-co,.gr-st,.payment-badge,.month-st,.month-count,.summary-count,
+.rp-item,.rp-name,.rp-st,.rp-amt,.rp-summary,.rp-summary .rp-count,.rp-note,.legend,.status,.gr-pic,.tab,.tab .tab-count,.photo-toggle-label{font-family:var(--sans)}
+.card-row-name{font-size:17px;font-weight:700;color:#2B2118;letter-spacing:.01em;line-height:1.45}
+.card-no{font-size:13px;font-weight:400;color:#9A8B74;letter-spacing:0;margin-left:8px;font-feature-settings:"lnum","tnum"}
+.gr-status{gap:8px;align-items:center}
+.gr-co{font-size:13px;font-weight:500;color:#8A6A22;letter-spacing:.02em}
+.gr-st{font-size:14px;font-weight:400;color:#5C4F40}
+.payment-badge{font-size:13px;font-weight:600;letter-spacing:.01em;padding:4px 10px;border-radius:6px;font-feature-settings:"lnum","tnum";white-space:nowrap}
+.month-name{font-size:20px;letter-spacing:.12em;font-feature-settings:"lnum"}
+.month-st{font-size:13px;font-weight:500;color:#6B5D4D;letter-spacing:0}
+.month-count{font-size:14px;font-weight:500;color:#6B5D4D;letter-spacing:0}
+.summary-name{letter-spacing:.04em}
+.summary-count{font-size:14px;letter-spacing:.04em;text-transform:none;color:#6B5D4D}
+.grade-num{font-feature-settings:"lnum"}
+.grade-sub{font-size:8px;letter-spacing:.18em}
+.rp-name{font-size:17px;font-weight:700;color:#2B2118;letter-spacing:.01em}
+.rp-st{font-size:14px;color:#5C4F40;letter-spacing:0}
+.rp-amt{font-size:17px;font-weight:700;letter-spacing:0;font-feature-settings:"lnum","tnum"}
+.rp-amt.none{font-size:14px;font-weight:400}
+.tab{font-size:16px;font-weight:500;letter-spacing:.06em}
+@media (max-width:480px){
+  .card-row-name,.rp-name{font-size:16px}
+  .card-no{display:block;margin:2px 0 0}
+  .gr-st,.rp-st{font-size:13px}
+  .payment-badge{font-size:12px;padding:3px 8px}
+  .month-name{font-size:17px;letter-spacing:.08em}
+  .month-st{font-size:12px}
+}
 </style>
 </head>
 <body>
