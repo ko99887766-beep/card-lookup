@@ -282,7 +282,7 @@ main { flex: 1; max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem 2rem; wid
 }
 @media (max-width: 400px) {
   .detail-grid { grid-template-columns: 1fr; }
-  .payment-badge { display: none; }
+  .payment-badge { font-size: 11px; padding: 3px 6px; letter-spacing: 0; }
 }
 
 /* ── Tabs（鑑定 / 修復） ── */
@@ -419,6 +419,10 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outl
 .gr-photo span{font-size:12px;color:var(--ink-dim)}
 .pack-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#F6EEDD}
 body.pack-open{overflow:hidden}
+.card-row-header.no-expand{cursor:default}
+.card-row-header.is-sealed{cursor:pointer}
+.card-no{font-size:.78em;font-weight:400;color:var(--ink-dim,#8a7a63);margin-left:8px;letter-spacing:.02em;white-space:nowrap}
+.gr-pic{margin-top:6px;padding:0;border:0;background:none;color:#A8842F;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.pack-banner,.pb-gift{animation:none}}
 </style>
 </head>
@@ -712,10 +716,13 @@ function buildCardRow(d) {
   const sealed = isSealed(d);
   const grade = sealed ? '?' : v(d, '鑑定分數');
   const payment = v(d, '付款狀態');
-  const header = document.createElement('button');
-  header.className = 'card-row-header';
+  const header = document.createElement('div');
+  header.className = 'card-row-header no-expand';
   const company = v(d,'鑑定公司');
+  const speed = v(d,'鑑定速度');
+  const cardNo = v(d,'卡片編號');
   const status = v(d,'鑑定狀況');
+  const pic = sealed ? '' : imgUrl(v(d,'出分圖片'));
   const idx = gradingStage(status);
   const last = GRADING_STAGES.length - 1;
   let statusLine = '';
@@ -724,49 +731,30 @@ function buildCardRow(d) {
       `<span class="${(i < idx || (i === idx && idx === last)) ? 'done' : (i === idx ? 'now' : '')}" title="${stageLabel(n, company)}"></span>`).join('');
     statusLine = `<div class="rp-dots">${dots}</div><span class="gr-st${idx === last ? ' fin' : ''}">${stageLabel(GRADING_STAGES[idx], company)}</span>`;
   } else if (status) {
-    statusLine = `<span class="gr-st">${status}</span>`;
+    statusLine = `<span class="gr-st">${escA(status)}</span>`;
   }
+  const coText = [company, speed].filter(Boolean).map(escA).join('・');
   header.innerHTML = `
     <div class="card-row-main">
-      <span class="card-row-name">${v(d,'卡片名稱') || '（未填寫）'}</span>
-      ${(statusLine || company) ? `<div class="gr-status">${company ? `<span class="gr-co">${company}</span>` : ''}${statusLine}</div>` : ''}
+      <span class="card-row-name">${escA(v(d,'卡片名稱') || '（未填寫）')}${cardNo ? `<span class="card-no">${escA(cardNo)}</span>` : ''}</span>
+      ${(statusLine || coText) ? `<div class="gr-status">${coText ? `<span class="gr-co">${coText}</span>` : ''}${statusLine}</div>` : ''}
+      ${pic ? `<button class="gr-pic" type="button" data-src="${escA(pic)}">查看出分照片 ›</button>` : ''}
     </div>
     <span class="card-row-tags">
       ${payment ? paymentBadge(payment) : ''}
     </span>
     <div class="grade-badge${sealed ? ' sealed' : ''}">
-      <span class="grade-num">${grade || '—'}</span>
+      <span class="grade-num">${escA(grade || '—')}</span>
       <span class="grade-sub">grade</span>
     </div>
-    <span class="card-row-arrow">▼</span>
   `;
-  const detail = document.createElement('div');
-  detail.className = 'card-detail';
-  detail.innerHTML = `
-    <div class="detail-accent"></div>
-    <div class="detail-grid">
-      ${detailRow('客戶名稱', v(d,'客戶名稱'))}
-      ${detailRow('鑑定公司', v(d,'鑑定公司'))}
-      ${detailRow('鑑定速度', v(d,'鑑定速度'))}
-      ${detailRow('卡片名稱', v(d,'卡片名稱'))}
-      ${detailRow('卡片編號', v(d,'卡片編號'))}
-      ${detailRow('付款狀態', v(d,'付款狀態'))}
-      ${detailRow('鑑定狀況', v(d,'鑑定狀況'))}
-    </div>
-    ${(!sealed && imgUrl(v(d,'出分圖片'))) ? `<div class="gr-photo"><img src="${escA(imgUrl(v(d,'出分圖片')))}" alt="出分圖片" loading="lazy" onclick="openLightbox(this.src)"><span>出分圖片</span></div>` : ''}
-    <div class="detail-footer">
-      <span class="detail-cert">查詢代碼&ensp;<strong>${v(d,'查詢代碼') || '—'}</strong></span>
-      <div class="spacer"></div>
-      <div class="verified-dot"></div>
-      <span class="verified-text">已驗證</span>
-    </div>
-  `;
-  header.addEventListener('click', () => {
-    const open = detail.classList.toggle('open');
-    header.classList.toggle('open', open);
-  });
+  const picBtn = header.querySelector('.gr-pic');
+  if (picBtn) picBtn.addEventListener('click', () => openLightbox(picBtn.dataset.src));
+  if (sealed) {
+    header.classList.add('is-sealed');
+    header.addEventListener('click', () => { const b = document.querySelector('.pack-banner'); if (b) b.click(); });
+  }
   wrap.appendChild(header);
-  wrap.appendChild(detail);
   return wrap;
 }
 function renderGrading(results, code) {
