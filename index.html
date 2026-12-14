@@ -399,6 +399,27 @@ body, .code-input, .summary-code, .month-name, .month-count, .grade-num, .grade-
 /* 點擊後不要出現黑框 */
 button:focus { outline:none; }
 button:focus-visible, a:focus-visible { outline:2px solid var(--gold-line); outline-offset:2px; }
+
+/* 開卡包 */
+.pack-banner{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:14px;cursor:pointer;text-align:left;
+  background:linear-gradient(135deg,#2B2118,#4a3820);color:#FFF3D6;box-shadow:0 6px 18px rgba(60,40,10,.25),inset 0 0 0 1px rgba(217,180,90,.6);
+  animation:pbGlow 2s ease-in-out infinite;font-family:inherit}
+@keyframes pbGlow{50%{box-shadow:0 6px 22px rgba(217,180,90,.45),inset 0 0 0 1px rgba(243,219,148,.9)}}
+.pb-gift{font-size:28px;line-height:1;animation:pbHop 1.4s ease-in-out infinite}
+@keyframes pbHop{50%{transform:translateY(-3px) rotate(-6deg)}}
+.pb-txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.pb-txt b{font-size:16px;color:#F3DB94}
+.pb-txt small{font-size:13px;color:rgba(255,243,214,.8)}
+.pb-go{font-weight:800;font-size:14px;color:#2B2118;background:linear-gradient(135deg,#F7E6B0,#D9B45A);padding:8px 12px;border-radius:10px;white-space:nowrap}
+.grade-badge.sealed{background:linear-gradient(135deg,#8A6A22,#F3DB94 50%,#A8842F);border-color:#D9B45A}
+.grade-badge.sealed .grade-num{color:#2B2118;font-weight:700}
+.grade-badge.sealed .grade-sub{color:#2B2118}
+.gr-photo{margin:12px 16px 4px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.gr-photo img{width:120px;border-radius:6px;cursor:zoom-in;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.gr-photo span{font-size:12px;color:var(--ink-dim)}
+.pack-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#F6EEDD}
+body.pack-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pack-banner,.pb-gift{animation:none}}
 </style>
 </head>
 <body>
@@ -688,7 +709,8 @@ function stageLabel(name, company) {
 function buildCardRow(d) {
   const wrap = document.createElement('div');
   wrap.className = 'card-row';
-  const grade = v(d, '鑑定分數');
+  const sealed = isSealed(d);
+  const grade = sealed ? '?' : v(d, '鑑定分數');
   const payment = v(d, '付款狀態');
   const header = document.createElement('button');
   header.className = 'card-row-header';
@@ -712,7 +734,7 @@ function buildCardRow(d) {
     <span class="card-row-tags">
       ${payment ? paymentBadge(payment) : ''}
     </span>
-    <div class="grade-badge">
+    <div class="grade-badge${sealed ? ' sealed' : ''}">
       <span class="grade-num">${grade || '—'}</span>
       <span class="grade-sub">grade</span>
     </div>
@@ -723,17 +745,15 @@ function buildCardRow(d) {
   detail.innerHTML = `
     <div class="detail-accent"></div>
     <div class="detail-grid">
+      ${detailRow('客戶名稱', v(d,'客戶名稱'))}
       ${detailRow('鑑定公司', v(d,'鑑定公司'))}
       ${detailRow('鑑定速度', v(d,'鑑定速度'))}
-      ${detailRow('鑑定狀況', v(d,'鑑定狀況'))}
+      ${detailRow('卡片名稱', v(d,'卡片名稱'))}
       ${detailRow('卡片編號', v(d,'卡片編號'))}
-      ${detailRow('鑑定編號', v(d,'鑑定編號'))}
-      ${detailRow('鑑定費用', v(d,'鑑定費用') ? 'NT$ ' + v(d,'鑑定費用') : null)}
-      ${detailRow('加收金額', v(d,'加收金額') ? 'NT$ ' + v(d,'加收金額') : null)}
       ${detailRow('付款狀態', v(d,'付款狀態'))}
-      ${detailRow('鑑定分數', v(d,'鑑定分數'))}
-      ${detailRow('備註',     v(d,'備註'), true)}
+      ${detailRow('鑑定狀況', v(d,'鑑定狀況'))}
     </div>
+    ${(!sealed && imgUrl(v(d,'出分圖片'))) ? `<div class="gr-photo"><img src="${escA(imgUrl(v(d,'出分圖片')))}" alt="出分圖片" loading="lazy" onclick="openLightbox(this.src)"><span>出分圖片</span></div>` : ''}
     <div class="detail-footer">
       <span class="detail-cert">查詢代碼&ensp;<strong>${v(d,'查詢代碼') || '—'}</strong></span>
       <div class="spacer"></div>
@@ -750,6 +770,8 @@ function buildCardRow(d) {
   return wrap;
 }
 function renderGrading(results, code) {
+  const seenTab = {};
+  results.forEach(d => { const t = d['_分頁'] || ''; d.__i = seenTab[t] = (seenTab[t] || 0) + 1; });
   const clientName = v(results[0], '客戶名稱') || '客戶';
   const summaryEl = document.createElement('div');
   summaryEl.className = 'summary-header';
@@ -762,6 +784,15 @@ function renderGrading(results, code) {
     <div class="summary-count">共 ${results.length} 張卡片紀錄</div>
   `;
   panelG.appendChild(summaryEl);
+
+  const sealedCards = results.filter(isSealed);
+  if (sealedCards.length) {
+    const b = document.createElement('button');
+    b.className = 'pack-banner';
+    b.innerHTML = `<span class="pb-gift">🎁</span><span class="pb-txt"><b>有 ${sealedCards.length} 張卡出分了！</b><small>點我開卡包，刮開看分數</small></span><span class="pb-go">開卡包 ›</span>`;
+    b.addEventListener('click', () => openPack(sealedCards, code));
+    panelG.appendChild(b);
+  }
 
   const groups = {};
   results.forEach(d => {
@@ -823,6 +854,47 @@ function renderGrading(results, code) {
     panelG.appendChild(lg);
   }
 }
+
+/* ───────── 開卡包（出分刮刮樂） ───────── */
+function escA(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Google 雲端分享連結 → 可以直接顯示的圖片網址
+function imgUrl(link) {
+  if (!link) return '';
+  const s = String(link).trim();
+  const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/) || s.match(/[?&]id=([\w-]{20,})/);
+  if (m && /google\./.test(s)) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
+  return /^https?:\/\//.test(s) ? s : '';
+}
+function cardKey(d) {
+  return [v(d,'查詢代碼') || CUR.code || '', d['_分頁'] || '', v(d,'卡片名稱') || '', v(d,'卡片編號') || '', d.__i || 0].join('|');
+}
+function openedSet() { try { return JSON.parse(localStorage.getItem('sk_opened') || '[]'); } catch (e) { return []; } }
+function markOpened(keys) {
+  try { const s = openedSet(); keys.forEach(k => { if (s.indexOf(k) < 0) s.push(k); }); localStorage.setItem('sk_opened', JSON.stringify(s.slice(-2000))); } catch (e) {}
+}
+function isSealed(d) {
+  return gradingStage(v(d,'鑑定狀況')) >= 3 && !!v(d,'鑑定分數') && openedSet().indexOf(cardKey(d)) < 0;
+}
+let PACK_FRAME = null;
+function openPack(list, code) {
+  if (PACK_FRAME) return;
+  const cards = list.map(d => ({ key: cardKey(d), name: v(d,'卡片名稱') || '', no: v(d,'卡片編號') || '',
+    company: v(d,'鑑定公司') || '', grade: v(d,'鑑定分數'), img: imgUrl(v(d,'出分圖片')) }));
+  const f = document.createElement('iframe');
+  f.className = 'pack-frame'; f.src = 'pack.html?v=1'; f.title = '開卡包';
+  document.body.appendChild(f); document.body.classList.add('pack-open');
+  PACK_FRAME = { el: f, cards, code };
+}
+window.addEventListener('message', e => {
+  if (!PACK_FRAME || e.source !== PACK_FRAME.el.contentWindow) return;
+  const m = e.data || {};
+  if (m.type === 'ready') PACK_FRAME.el.contentWindow.postMessage({ type: 'cards', code: PACK_FRAME.code, cards: PACK_FRAME.cards }, '*');
+  else if (m.type === 'opened') markOpened(m.keys || []);
+  else if (m.type === 'close') {
+    PACK_FRAME.el.remove(); PACK_FRAME = null; document.body.classList.remove('pack-open');
+    if (CUR.g) setGrading(CUR.g, CUR.code);
+  }
+});
 
 /* ───────── 修復進度 ───────── */
 let REPAIR = null;
