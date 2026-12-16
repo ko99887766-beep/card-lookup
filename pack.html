@@ -200,6 +200,8 @@
   .cell.t10 b{background:linear-gradient(135deg,#8A6A22,#F3DB94 45%,#A8842F);color:#2B2118}
   .cell small{display:block;font-size:10px;color:rgba(243,219,148,.65);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sum .controls{margin:20px auto 0}
+  .ipop{display:block;margin-top:4px;color:#F3DB94;font-weight:700;font-size:13px}
+  .ipop:empty{display:none}
   .cimg{aspect-ratio:720/1223;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#2B2118;background:linear-gradient(160deg,#F7E6B0,#C9A24A)}
   .close{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:50;flex:none;width:auto;max-width:none;padding:7px 12px;font-size:12px;font-weight:600;
     border-radius:16px;background:rgba(255,255,255,.55);color:#6B5D4D;border:1px solid rgba(168,132,47,.4)}
@@ -284,7 +286,7 @@
   .flash.on{animation:flash .9s ease-out}
   @keyframes flash{0%{opacity:.95}100%{opacity:0}}
 </style>
-<div class="info" id="info"><strong id="iname"></strong><br><span id="idet"></span></div>
+<div class="info" id="info"><strong id="iname"></strong><br><span id="idet"></span><span class="ipop" id="ipop"></span></div>
 <div class="controls">
   <button id="tearBtn">直接撕開</button>
   <button class="hidden" id="skipBtn">直接揭曉</button>
@@ -442,7 +444,7 @@
     c.classList.remove('wait');tap.classList.remove('on');
     $('bl').textContent=subLabel(d);$('bg').textContent=gradeText(d);
     badge.className='badge'+(tier(d.grade)===10?'':' t'+tier(d.grade));
-    $('iname').textContent=d.name||'';$('idet').textContent=gradeText(d)+(d.no?' ・ '+d.no:'');
+    $('iname').textContent=d.name||'';$('idet').textContent=gradeText(d)+(d.no?' ・ '+d.no:'');$('ipop').textContent=d.pop?('全球 '+d.pop):'';
     const face=c.querySelector('.front'),cv=c.querySelector('.scr');
     whenReady(face,()=>{
     placeFoil(face,cv);paintFoil(cv);   // foil is on before the flip, so the grade is never seen

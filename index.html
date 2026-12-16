@@ -918,7 +918,7 @@ let PACK_FRAME = null;
 function openPack(list, code) {
   if (PACK_FRAME) return;
   const cards = list.map(d => ({ key: cardKey(d), name: v(d,'卡片名稱') || '', no: v(d,'卡片編號') || '',
-    company: v(d,'鑑定公司') || '', grade: v(d,'鑑定分數'), img: imgUrl(v(d,'出分圖片')) }));
+    company: v(d,'鑑定公司') || '', grade: v(d,'鑑定分數'), img: imgUrl(v(d,'出分圖片')), pop: v(d,'全球數量') || '' }));
   const f = document.createElement('iframe');
   f.className = 'pack-frame'; f.src = 'pack.html?v=1'; f.title = '開卡包';
   document.body.appendChild(f); document.body.classList.add('pack-open');
