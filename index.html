@@ -426,6 +426,7 @@ body.pack-open{overflow:hidden}
 .card-row-header.no-expand{cursor:default}
 .card-row-header.is-sealed{cursor:pointer}
 .card-no{font-size:.78em;font-weight:400;color:var(--ink-dim,#8a7a63);margin-left:8px;letter-spacing:.02em;white-space:nowrap}
+.gr-pop{margin-top:6px;font-size:13px;font-weight:600;color:#8A6A22;font-family:var(--sans,inherit)}
 .gr-pic{margin-top:6px;padding:0;border:0;background:none;color:#A8842F;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.pack-banner,.pb-gift{animation:none}}
 
@@ -783,6 +784,7 @@ function buildCardRow(d) {
     <div class="card-row-main">
       <span class="card-row-name">${escA(v(d,'卡片名稱') || '（未填寫）')}${cardNo ? `<span class="card-no">${escA(cardNo)}</span>` : ''}</span>
       ${(statusLine || coText) ? `<div class="gr-status">${coText ? `<span class="gr-co">${coText}</span>` : ''}${statusLine}</div>` : ''}
+      ${(!sealed && v(d,'全球數量')) ? `<div class="gr-pop">全球 ${escA(v(d,'全球數量'))}</div>` : ''}
       ${pic ? `<button class="gr-pic" type="button" data-src="${escA(pic)}">查看出分照片 ›</button>` : ''}
     </div>
     <span class="card-row-tags">
